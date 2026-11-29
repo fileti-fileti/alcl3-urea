@@ -15,6 +15,31 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-11-28 — neumann — Progress check of the 333 K AIMD (jobs 4421-4427)
+- Goal: check the 333 K runs (`runs/aimd-t333-v1`) against the legacy T333 runs.
+- Done: read-only check at 11:17 h elapsed (21:31). No code change (HEAD `e922bfb`).
+  Ledger: `cost_ledger.py add`: 0 rows; 22 jobs outside the project skipped.
+- Results (from the `.ener` files):
+  - 4423 r10_reag and 4424 r10_fora: equilibration complete (2000 steps; <T> 328.9 and
+    329.5 K; conserved-quantity change 0.0024 and 0.0026 Ha); production at steps 93 and
+    166, 15.5 and 15.2 s/step.
+  - 4421 r15_reag and 4422 r15_neut: equilibration at steps 1983 and 1756 (<T> 329.9 and
+    327.7 K; 21.7 and 19.7 s/step).
+  - Same pattern as the legacy T333 r10_ion / r10_mist on n12: equilibration <T> 328.1 /
+    328.6 K, conserved-quantity change 0.0020 / 0.0025 Ha; production <T> over the first
+    94 steps 353.9 / 346.6 K (new: 357.3 / 343.4 K), whole production 335.0 / 335.9 K.
+  - No error lines; the 6 h segment restart worked in all four (16:13).
+  - 4425, 4426, 4427 pending (n12 full, 448/448).
+- Decisions: none.
+- Problems: none. Each segment restart rewrites the steps after the last restart: r10_reag
+  equilibration trajectory is steps 0-1120 in `*_eq-pos-1.part20261128161354.xyz` and
+  1110-2000 in `*_eq-pos-1.xyz`; its `.ener` has 2030 rows for 2001 steps. The legacy runs
+  show the same (r10_ion production: 10164 rows for 10001 steps).
+- Next: the join keeps the last copy of each repeated step (the continuation), then checks
+  201 + 1001 frames; write and test it on the complete r10_reag / r10_fora equilibrations
+  while the jobs run. Rough end of r10_reag / r10_fora production: ~2026-11-30 afternoon
+  (~42-43 h at 15 s/step); r15 production speed not measured yet.
+
 ## 2026-11-28 — neumann — 333 K AIMD for 7 seeds submitted (request of the SDumont project)
 - Goal: request of the SDumont project `alcl3-urea-mlmd` (2026-11-28): AIMD at 333 K for
   the 7 seeds that lack it (r10_reag, r10_neut, r10_fora, r13_reag, r13_neut, r15_reag,

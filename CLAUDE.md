@@ -175,6 +175,6 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   MACE/MLMD run in the SDumont project (frame selection, labels, training?); Davi (machine,
   repo access); where the 10 SDumont runs and the 30-run package for Davi live now; LNCC
   paths; SI and report copies; where the 2026-11-21 work ran from.
-- Last sync — neumann: 2026-11-28, end-of-session commit on top of `c379c52`
+- Last sync — neumann: 2026-11-28, end-of-session commit on top of `e922bfb`
 - Last sync — sdumont: never (not cloned)
 <!-- END STATUS -->
