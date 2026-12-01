@@ -15,6 +15,29 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-01 — neumann — 333 K AIMD: 4 of 7 runs complete, 3 running
+- Goal: check the 333 K runs (`runs/aimd-t333-v1`) and when they end.
+- Done: read-only check at 09:55. No code change (HEAD `6942334`).
+  Ledger: `cost_ledger.py add`: 4 rows (4421-4424); 31 jobs outside the project skipped.
+- Results:
+  - Complete (COMPLETED 0:0, `DONE`, no error lines): 4424 r10_fora (end 2026-11-30
+    14:20, 5837.4 core-h), 4423 r10_reag (16:50, 6117.6), 4422 r15_neut (19:21, 6399.6),
+    4421 r15_reag (22:09, 6713.2); 25 067.8 core-h together. Each has 2001 + 10001 unique
+    steps in the `.ener` files and 201 + 1001 unique frames in the trajectory parts.
+  - Production <T> (unique steps): r10_fora 336.1 K, r10_reag 337.4 K, r15_neut 341.2 K,
+    r15_reag 341.0 K; conserved-quantity change -0.0008, -0.0011, -0.0007, -0.0004 Ha.
+  - Running: 4425 r10_neut (production step 2316, 14.2 s/step), 4426 r13_reag (2002,
+    13.8 s/step), 4427 r13_neut (1584, 13.1 s/step); rough end of all three 2026-12-02
+    ~17-18 h (remaining steps x speed of the last 200 steps, plus ~1 h of segment restarts).
+- Decisions: none.
+- Problems: production <T> sits above the target in every run checked, legacy included:
+  333 K legacy r10_ion 334.9, r10_mist 335.7, r13_ionA 335.8, r13_mist 335.4 K; 400 K legacy
+  r15_* 407.8-409.8 K, r10_reag 405.7 K. The new r15 runs at 341 K match the legacy r15
+  offset (+2-2.5 %): same protocol, cause not verified. Goes into the handoff note.
+- Next: join + QC script on the 4 complete runs (keep the last copy of steps repeated at
+  segment restarts), census and ureas with 3 or 5 H; the 3 running runs when they end;
+  then manifest, tarball + sha256 and handoff note.
+
 ## 2026-11-28 — neumann — Progress check of the 333 K AIMD (jobs 4421-4427)
 - Goal: check the 333 K runs (`runs/aimd-t333-v1`) against the legacy T333 runs.
 - Done: read-only check at 11:17 h elapsed (21:31). No code change (HEAD `e922bfb`).

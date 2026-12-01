@@ -105,3 +105,7 @@ neumann,4260,convD,EPYC_9734,COMPLETED,0:0,2026-10-26T13:51:34,2026-10-26T15:18:
 neumann,4261,convD,EPYC_9734,COMPLETED,0:0,2026-10-26T13:51:34,2026-10-26T15:20:27,5333,112,n12,/home/eudes/alcl3_urea_data/conv_test,165.9156,core-hours,2026-11-18T13:28:17+00:00
 neumann,4400,sp_r10_neutro,batch,FAILED,1:0,2026-11-21T13:21:38,2026-11-21T13:21:38,0,112,None assigned,/home/eudes/alcl3_urea_data/08_mlmd_boxes/r1.0/neutro/sp,0.0000,core-hours,2026-11-24T09:18:25+00:00
 neumann,4401,sp_r10_neutro,EPYC_9734,COMPLETED,0:0,2026-11-21T13:22:29,2026-11-21T14:12:10,2981,112,n12,/home/eudes/alcl3_urea_data/08_mlmd_boxes/r1.0/neutro/sp,92.7422,core-hours,2026-11-24T09:18:25+00:00
+neumann,4421,m333_r15reag,EPYC_9734,COMPLETED,0:0,2026-11-28T10:13:27,2026-11-30T22:09:50,215783,112,n12,/home/eudes/alcl3-urea-store/runs/aimd-t333-v1/r15_reag,6713.2489,core-hours,2026-12-01T12:57:13+00:00
+neumann,4422,m333_r15neut,EPYC_9734,COMPLETED,0:0,2026-11-28T10:13:27,2026-11-30T19:21:47,205700,112,n12,/home/eudes/alcl3-urea-store/runs/aimd-t333-v1/r15_neut,6399.5556,core-hours,2026-12-01T12:57:13+00:00
+neumann,4423,m333_r10reag,EPYC_9734,COMPLETED,0:0,2026-11-28T10:13:27,2026-11-30T16:50:44,196637,112,n12,/home/eudes/alcl3-urea-store/runs/aimd-t333-v1/r10_reag,6117.5956,core-hours,2026-12-01T12:57:13+00:00
+neumann,4424,m333_r10fora,EPYC_9734,COMPLETED,0:0,2026-11-28T10:13:27,2026-11-30T14:20:38,187631,112,n12,/home/eudes/alcl3-urea-store/runs/aimd-t333-v1/r10_fora,5837.4089,core-hours,2026-12-01T12:57:13+00:00
