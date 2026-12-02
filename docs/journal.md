@@ -15,6 +15,19 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-02 — neumann — Progress check of 4425-4427
+- Goal: check the last three 333 K runs.
+- Done: read-only check at 07:25. No code change (HEAD `dd4d25a`).
+  Ledger: `cost_ledger.py add`: 0 rows; 25 jobs outside the project skipped.
+- Results: 4425 r10_neut production step 7827 (13.8 s/step, ~8.3 h left), 4426 r13_reag
+  7726 (12.5 s/step, ~7.9 h), 4427 r13_neut 7241 (12.7 s/step, ~9.8 h); no error lines;
+  production <T> so far 338.4, 339.4, 336.5 K. Expected end 2026-12-02 ~15:30-17:30.
+- Decisions (owner, 2026-12-02): wait for all seven runs to end before writing and running
+  the join + QC script.
+- Problems: none.
+- Next: when 4425-4427 end: join + QC, census, ureas with 3 or 5 H on all seven; manifest,
+  tarball + sha256, handoff note.
+
 ## 2026-12-01 — neumann — 333 K AIMD: 4 of 7 runs complete, 3 running
 - Goal: check the 333 K runs (`runs/aimd-t333-v1`) and when they end.
 - Done: read-only check at 09:55. No code change (HEAD `6942334`).
