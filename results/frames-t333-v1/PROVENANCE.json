@@ -1,0 +1,36 @@
+{
+  "name": "frames-t333-v1",
+  "registered_at": "2026-12-03T18:33:24+00:00",
+  "machine": "neumann",
+  "hostname": "headnode.cluster.neumann.unifesp.br",
+  "repo_commit": "36e27acd1fbe509cfec2b4c4e70801c41595a32c",
+  "source_dir": "/home/eudes/alcl3-urea-store/data/outbox/frames-t333-v1",
+  "patterns": [
+    "SELECTION.json",
+    "MANIFEST.csv",
+    "README.md"
+  ],
+  "files": [
+    {
+      "path": "MANIFEST.csv",
+      "source": "/home/eudes/alcl3-urea-store/data/outbox/frames-t333-v1/MANIFEST.csv",
+      "sha256": "7e3f7334d03724bceb9993cf351562947497f4bb264adebc5969b5ac2b96fb9e",
+      "bytes": 198653,
+      "source_mtime": "2026-12-03T18:02:10+00:00"
+    },
+    {
+      "path": "README.md",
+      "source": "/home/eudes/alcl3-urea-store/data/outbox/frames-t333-v1/README.md",
+      "sha256": "d4307d06eb4a412e437cb5625caf0e74b176956c2c0c2fed397605efc76d4480",
+      "bytes": 3267,
+      "source_mtime": "2026-12-03T18:03:32+00:00"
+    },
+    {
+      "path": "SELECTION.json",
+      "source": "/home/eudes/alcl3-urea-store/data/outbox/frames-t333-v1/SELECTION.json",
+      "sha256": "0a30bade26d888b6f74b849d5d9af7ffc1d90cb11b5589a0a20e3a644ee778ee",
+      "bytes": 2978,
+      "source_mtime": "2026-12-03T18:02:10+00:00"
+    }
+  ]
+}

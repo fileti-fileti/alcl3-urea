@@ -15,6 +15,52 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-03 — neumann — 333 K AIMD complete; 787 frames selected for Davi (frames-t333-v1)
+- Goal: check 4532-4534; Davi's proposal (2026-12-03): fine-tune the existing MACE model
+  with labels of 333 K frames. Select the frames and bundle them for Davi.
+- Done:
+  - 4532 r10_neut, 4533 r13_reag, 4534 r13_neut COMPLETED 0:0 (end 09:43:52, 09:34:16,
+    11:21:06): `DONE`, "PROGRAM ENDED", no error lines, `.ener` up to step 10000 with 10001
+    unique production steps. All seven 333 K runs are complete.
+  - `src/frame_pool.py` (`36e27ac`): `analyse` (segments joined keeping the last copy, QC,
+    census by the SI S2.2 bond graph, ureas with 3/5 H, Al CN, E_pot autocorrelation, RMS
+    displacement vs lag), `select`, `selftest` (OK). Census identical to
+    `src/extract_species.py` on 3 frames (r10_fora s7770, r13_reag s5000, r15_reag s2500).
+  - Criteria in `docs/frames-t333-v1.md`, fixed with the owner before any pick; `analyse`
+    re-run and `select` on the clean tree at `36e27ac`; `runs/frame-pool-t333-v1`.
+  - Bundle `data/outbox/frames-t333-v1.tar.gz` (sha256 `57e4ad32…`, full hash in
+    `docs/frames-t333-v1.md`): `frames_trainval.extxyz` (666), `frames_test.extxyz` (121),
+    `MANIFEST.csv`, `SELECTION.json`, `README.md` (handoff note for Davi). Checked with ASE
+    and a separate parser of the sources (doc, Results).
+  - Registered `results/frames-t333-v1` (SELECTION.json, MANIFEST.csv, README.md);
+    `--check` OK.
+  - Ledger: `cost_ledger.py add`: 3 rows (4532 413.2, 4533 395.3, 4534 594.7 core-h); 30
+    jobs outside the project skipped. 333 K AIMD set (4421-4427, 4532-4534):
+    40 989.2 core-h over 10 jobs (`cost_ledger.py sum`; estimate was ~43 020).
+- Results:
+  - QC, all seven: 201 + 1001 unique frames, `.ener` covers every step. Production <T>:
+    r10_reag 337.4, r10_neut 336.7, r10_fora 336.1, r13_reag 339.3, r13_neut 336.2,
+    r15_reag 341.0, r15_neut 341.2 K; first 100 fs of production 337.7-354.5 K;
+    conserved-quantity change -0.0003 to -0.0011 Ha.
+  - Decorrelation: heavy-atom RMS displacement 0.23-0.24 A at 50 fs, 0.38-0.41 A at 100 fs;
+    E_pot autocorrelation 0.30-0.44 at 1 ps.
+  - Production frames with a urea of 3 or 5 H: r13_reag 1001, r10_reag 423, r15_reag 274,
+    r10_fora 40, neut runs 0.
+  - Selection: 787 frames = 7 x 101 (every 50 fs) + 4 x 20 proton-transfer frames; test =
+    r10_fora (121).
+- Decisions (owner, 2026-12-03): option B (50 fs stride, not 100 fs), with the
+  proton-transfer enrichment, r10_fora held out as test; labelling, validation and the
+  fine-tune recipe are Davi's ("Davi saberá como fazer"); register the selection
+  (SELECTION.json, MANIFEST.csv, README.md). Notes given before the decision (doc,
+  Decisions): labels with the input and CP2K version of the existing set; replay old data
+  against forgetting; a run held out for the `docs/rdf.md` test.
+- Problems:
+  - The E_pot autocorrelation never reached zero within 1 ps, so the `tau_int` printed by
+    `analyse` (553-687 fs) is truncated at 1 ps (a lower bound); not used for the selection.
+  - The bundle for the SDumont project (journal 2026-11-28 deliverables) is still to build.
+- Next: owner carries `frames-t333-v1.tar.gz` (+ `.sha256`) to Davi; ask Davi for his
+  label input and CP2K version; build the 333 K bundle for the SDumont project.
+
 ## 2026-12-03 — neumann — 333 K AIMD: NODE_FAIL of 4425-4427, resumed as 4532-4534
 - Goal: finish the last three 333 K runs (`runs/aimd-t333-v1`).
 - Done:

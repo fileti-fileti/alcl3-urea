@@ -112,3 +112,6 @@ neumann,4424,m333_r10fora,EPYC_9734,COMPLETED,0:0,2026-11-28T10:13:27,2026-11-30
 neumann,4425,m333_r10neut,EPYC_9734,NODE_FAIL,0:0,2026-11-30T14:20:38,2026-12-02T12:03:36,164578,112,n12,/home/eudes/alcl3-urea-store/runs/aimd-t333-v1/r10_neut,5120.2044,core-hours,2026-12-03T09:15:43+00:00
 neumann,4426,m333_r13reag,EPYC_9734,NODE_FAIL,0:0,2026-11-30T16:50:44,2026-12-02T12:03:36,155572,112,n12,/home/eudes/alcl3-urea-store/runs/aimd-t333-v1/r13_reag,4840.0178,core-hours,2026-12-03T09:15:43+00:00
 neumann,4427,m333_r13neut,EPYC_9734,NODE_FAIL,0:0,2026-11-30T19:21:47,2026-12-02T12:03:36,146509,112,n12,/home/eudes/alcl3-urea-store/runs/aimd-t333-v1/r13_neut,4558.0578,core-hours,2026-12-03T09:15:43+00:00
+neumann,4532,m333_r10neut,EPYC_9734,COMPLETED,0:0,2026-12-03T06:02:31,2026-12-03T09:43:52,13281,112,n12,/home/eudes/alcl3-urea-store/runs/aimd-t333-v1/r10_neut,413.1867,core-hours,2026-12-03T18:25:54+00:00
+neumann,4533,m333_r13reag,EPYC_9734,COMPLETED,0:0,2026-12-03T06:02:31,2026-12-03T09:34:16,12705,112,n12,/home/eudes/alcl3-urea-store/runs/aimd-t333-v1/r13_reag,395.2667,core-hours,2026-12-03T18:25:54+00:00
+neumann,4534,m333_r13neut,EPYC_9734,COMPLETED,0:0,2026-12-03T06:02:31,2026-12-03T11:21:06,19115,112,n12,/home/eudes/alcl3-urea-store/runs/aimd-t333-v1/r13_neut,594.6889,core-hours,2026-12-03T18:25:54+00:00

@@ -144,22 +144,25 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 - Updated: 2026-12-03 — neumann
 - State: started from lab-template `24e4016` (ADRs 0001-0012, 0017). Legacy dir: GEO_OPT and
   30 AIMD runs ended (20 complete on neumann, 10 on SDumont); convergence stages A, B, D
-  ended 2026-10-26 (jobs 4250-4261), `sp_template.inp` written; no frame selected or
-  labelled. MLMD start boxes: v1 (`data/boxes/mlmd-v1`, 35 boxes) has Cl...Cl clashes; v2
-  clash-free r1.0 `reagentes`, `ionico` and `neutro` in `data/boxes/mlmd-v2`, shipped as
+  ended 2026-10-26 (jobs 4250-4261), `sp_template.inp` written. MLMD start boxes: v1
+  (`data/boxes/mlmd-v1`, 35 boxes) has Cl...Cl clashes; v2 clash-free r1.0 `reagentes`,
+  `ionico` and `neutro` in `data/boxes/mlmd-v2`, shipped as
   `data/outbox/mlmd-boxes-r1.0-v2.tar.gz` and `mlmd-boxes-r1.0-neutro-v2.tar.gz`
   (`docs/mlmd-boxes.md`). MACE and MLMD run in the SDumont project `alcl3-urea-mlmd`
   (owner, 2026-11-24); pilot: r1.0 starts at 400 K.
   333 K AIMD for the 7 seeds lacking it (request of the SDumont project):
-  `runs/aimd-t333-v1`, jobs 4421-4424 complete (2026-11-30); 4425-4427 NODE_FAIL
-  (2026-12-02), resumed from restart as 4532-4534 on n12 (end ~2026-12-03).
+  `runs/aimd-t333-v1`, all seven complete (4421-4424, 4532-4534; 4425-4427 NODE_FAIL,
+  resumed), 40 989.2 core-h; QC and census in `runs/frame-pool-t333-v1`.
+  Fine-tune of the existing MACE model (Davi's proposal): 787 frames of those runs selected
+  (`docs/frames-t333-v1.md`, `results/frames-t333-v1`), bundled as
+  `data/outbox/frames-t333-v1.tar.gz`; r10_fora held out as test; none labelled here.
   Not set up on SDumont.
 - Now:
-  - 333 K AIMD (4421-4424, 4532-4534): once all seven have ended (owner, 2026-12-02), QC,
-    census and bundle for the SDumont project (deliverables: journal 2026-11-28, "333 K AIMD").
-  - Reference level: keep PBE-D3(BJ)/DZVP or run S7 / basis stage E first (before labelling).
+  - 333 K AIMD bundle for the SDumont project: per-seed files of the journal 2026-11-28
+    list, manifest, tarball + sha256, handoff note (QC and census done).
+  - Reference level: the frames-t333-v1 labels must match the input and CP2K version of
+    Davi's existing labels; once known, record them as the reference (or S7 / stage E first).
   - Bring the 10 SDumont runs to the neumann store and check them before frame selection.
-  - Experiment doc for frame selection and labelling (quotas, splits, QC) before any pick.
 - Later:
   - MLMD boxes r1.3/r1.5 with the v2 recipe when the pilot calls for them (references and
     radii in `data/boxes/mlmd-v2`).
@@ -173,11 +176,13 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
     `git` call gave `unknown` on n12).
   - Production <T> above target in every AIMD run checked (333 K: 335-341 K; 400 K:
     406-410 K); cause not verified (journal 2026-12-01).
-- Waiting on owner: carry `mlmd-boxes-r1.0-neutro-v2.tar.gz` to SDumont `data/inbox/`
-  (confirm the `alcl3-urea-mlmd` path there); which steps stay here now that
-  MACE/MLMD run in the SDumont project (frame selection, labels, training?); Davi (machine,
-  repo access); where the 10 SDumont runs and the 30-run package for Davi live now; LNCC
-  paths; SI and report copies; where the 2026-11-21 work ran from.
-- Last sync — neumann: 2026-12-03, end-of-session commit on top of `31ad8a5`
+- Waiting on owner: carry `data/outbox/frames-t333-v1.tar.gz` (+ `.sha256`) to Davi, and
+  ask him for the input and CP2K version of his labels; carry
+  `mlmd-boxes-r1.0-neutro-v2.tar.gz` to SDumont `data/inbox/` (confirm the
+  `alcl3-urea-mlmd` path there); which steps stay here now that MACE/MLMD run in the
+  SDumont project; Davi (machine, repo access); where the 10 SDumont runs and the 30-run
+  package for Davi live now; LNCC paths; SI and report copies; where the 2026-11-21 work
+  ran from.
+- Last sync — neumann: 2026-12-03, end-of-session commit on top of `36e27ac`
 - Last sync — sdumont: never (not cloned)
 <!-- END STATUS -->

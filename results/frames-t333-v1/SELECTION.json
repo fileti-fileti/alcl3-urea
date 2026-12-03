@@ -1,0 +1,137 @@
+{
+ "created": "2026-12-03T15:02:10",
+ "enrich_max_per_run": 20,
+ "frames": {
+  "test": 121,
+  "trainval": 666
+ },
+ "numpy": "2.4.6",
+ "outputs_sha256": {
+  "MANIFEST.csv": "7e3f7334d03724bceb9993cf351562947497f4bb264adebc5969b5ac2b96fb9e",
+  "frames_test.extxyz": "5e7af66446f1c926da5b341a9d2381ec6aab7003109770f9d8b24d75fd477cdf",
+  "frames_trainval.extxyz": "e887fbf4b8214531dc609a5d1023272e908677e664d97998114f0a776ee8a8f2"
+ },
+ "python": "3.11.15",
+ "repo_commit": "36e27acd1fbe509cfec2b4c4e70801c41595a32c",
+ "rule": "docs/frames-t333-v1.md",
+ "runs": {
+  "r10_fora.T333": {
+   "atoms": {
+    "Al": 36,
+    "C": 36,
+    "Cl": 108,
+    "H": 144,
+    "N": 72,
+    "O": 36
+   },
+   "base": 101,
+   "box_A": 19.581168,
+   "pool_json_sha256": "123314d4d9825b5b88be87d9af7faf6e0784ee8eeb7b5f9273ce70027f030700",
+   "proton_transfer": 20,
+   "split": "test",
+   "total": 121
+  },
+  "r10_neut.T333": {
+   "atoms": {
+    "Al": 36,
+    "C": 36,
+    "Cl": 108,
+    "H": 144,
+    "N": 72,
+    "O": 36
+   },
+   "base": 101,
+   "box_A": 19.581168,
+   "pool_json_sha256": "236579e5317dacf5c73773dd269d7b4e9c3c88806dabaa571b0f3df8d4baad6e",
+   "proton_transfer": 0,
+   "split": "trainval",
+   "total": 101
+  },
+  "r10_reag.T333": {
+   "atoms": {
+    "Al": 36,
+    "C": 36,
+    "Cl": 108,
+    "H": 144,
+    "N": 72,
+    "O": 36
+   },
+   "base": 101,
+   "box_A": 19.581168,
+   "pool_json_sha256": "8dad4ccf4964bb23682ca1e4d9c2700180c2b345bc9d82c12625e8cf9bcbd6ee",
+   "proton_transfer": 20,
+   "split": "trainval",
+   "total": 121
+  },
+  "r13_neut.T333": {
+   "atoms": {
+    "Al": 39,
+    "C": 30,
+    "Cl": 117,
+    "H": 120,
+    "N": 60,
+    "O": 30
+   },
+   "base": 101,
+   "box_A": 19.487537,
+   "pool_json_sha256": "2a6c86969e0084adbd6c473c533d41f2de7a1c0ab509d45d8759db8001fdd551",
+   "proton_transfer": 0,
+   "split": "trainval",
+   "total": 101
+  },
+  "r13_reag.T333": {
+   "atoms": {
+    "Al": 39,
+    "C": 30,
+    "Cl": 117,
+    "H": 120,
+    "N": 60,
+    "O": 30
+   },
+   "base": 101,
+   "box_A": 19.487537,
+   "pool_json_sha256": "5deaff3b629c0e1e637c32d9a90fbf96eead38b3f40ae3e28928be72ab5b24e3",
+   "proton_transfer": 20,
+   "split": "trainval",
+   "total": 121
+  },
+  "r15_neut.T333": {
+   "atoms": {
+    "Al": 48,
+    "C": 32,
+    "Cl": 144,
+    "H": 128,
+    "N": 64,
+    "O": 32
+   },
+   "base": 101,
+   "box_A": 20.550878,
+   "pool_json_sha256": "e9bcde5ff22b1d894374354a318a82b13d8eb05630bb0d61a572ab4aaa280f47",
+   "proton_transfer": 0,
+   "split": "trainval",
+   "total": 101
+  },
+  "r15_reag.T333": {
+   "atoms": {
+    "Al": 48,
+    "C": 32,
+    "Cl": 144,
+    "H": 128,
+    "N": 64,
+    "O": 32
+   },
+   "base": 101,
+   "box_A": 20.550878,
+   "pool_json_sha256": "960e16522f9bd762069d4b10acef09db93da92a2516078c1853ad8fccb545725",
+   "proton_transfer": 20,
+   "split": "trainval",
+   "total": 121
+  }
+ },
+ "script_sha256": "0201633dfb12acc8c6adfa9a58f4fbb6fd6918d9dd7aa9b4f98d268b7c5e5633",
+ "stride_fs": 50.0,
+ "stride_steps": 100,
+ "test_runs": [
+  "r10_fora"
+ ]
+}

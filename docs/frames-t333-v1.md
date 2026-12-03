@@ -60,4 +60,15 @@ ion/mist seeds only. Pick the frames, ship them to Davi, who labels and trains.
 - `tar -czf data/outbox/frames-t333-v1.tar.gz -C data/outbox frames-t333-v1`, sha256.
 
 ## Results
-- Bundle and checks: see the journal entry of 2026-12-03.
+- 2026-12-03, commit `36e27ac` (analyse re-run on the clean tree, then select):
+  787 frames, 666 train/validation (r10_neut, r13_neut, r15_neut 101 each; r10_reag,
+  r13_reag, r15_reag 101 + 20) and 121 test (r10_fora 101 + 20).
+- Bundle `data/outbox/frames-t333-v1.tar.gz` (7.0 MB), sha256
+  `57e4ad32e9f96e0df8121a17c681a41f0b09e52d825981a2dcaf0d666d7088c6`: `README.md`,
+  `frames_trainval.extxyz`, `frames_test.extxyz`, `MANIFEST.csv`, `SELECTION.json`.
+- Checks (ASE read in `deepmd_intel`, separate parser of the source trajectories): 787
+  unique frame IDs; frame counts match the manifest; cubic cell and pbc; no energy, force or
+  stress fields; positions identical to the kept copy of each step (max difference 0);
+  test file holds r10_fora only and no r10_fora frame is in train/validation; the 80
+  enrichment frames are all state changes off the stride; sha256 of the 53 source files and
+  of the extracted tarball files match `SELECTION.json`.
