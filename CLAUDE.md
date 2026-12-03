@@ -141,7 +141,7 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
 
 ## Status
 <!-- BEGIN STATUS -->
-- Updated: 2026-12-02 — neumann
+- Updated: 2026-12-03 — neumann
 - State: started from lab-template `24e4016` (ADRs 0001-0012, 0017). Legacy dir: GEO_OPT and
   30 AIMD runs ended (20 complete on neumann, 10 on SDumont); convergence stages A, B, D
   ended 2026-10-26 (jobs 4250-4261), `sp_template.inp` written; no frame selected or
@@ -151,11 +151,12 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   (`docs/mlmd-boxes.md`). MACE and MLMD run in the SDumont project `alcl3-urea-mlmd`
   (owner, 2026-11-24); pilot: r1.0 starts at 400 K.
   333 K AIMD for the 7 seeds lacking it (request of the SDumont project):
-  `runs/aimd-t333-v1`, jobs 4421-4424 complete (2026-11-30), 4425-4427 running on n12
-  (end ~2026-12-02). Not set up on SDumont.
+  `runs/aimd-t333-v1`, jobs 4421-4424 complete (2026-11-30); 4425-4427 NODE_FAIL
+  (2026-12-02), resumed from restart as 4532-4534 on n12 (end ~2026-12-03).
+  Not set up on SDumont.
 - Now:
-  - Jobs 4421-4427: once all seven have ended (owner, 2026-12-02), QC, census and bundle
-    for the SDumont project (deliverables in the 2026-11-28 journal entry, "333 K AIMD").
+  - 333 K AIMD (4421-4424, 4532-4534): once all seven have ended (owner, 2026-12-02), QC,
+    census and bundle for the SDumont project (deliverables: journal 2026-11-28, "333 K AIMD").
   - Reference level: keep PBE-D3(BJ)/DZVP or run S7 / basis stage E first (before labelling).
   - Bring the 10 SDumont runs to the neumann store and check them before frame selection.
   - Experiment doc for frame selection and labelling (quotas, splits, QC) before any pick.
@@ -177,6 +178,6 @@ A finished task leaves the block and goes to the journal entry (Done or Problems
   MACE/MLMD run in the SDumont project (frame selection, labels, training?); Davi (machine,
   repo access); where the 10 SDumont runs and the 30-run package for Davi live now; LNCC
   paths; SI and report copies; where the 2026-11-21 work ran from.
-- Last sync — neumann: 2026-12-02, end-of-session commit on top of `dd4d25a`
+- Last sync — neumann: 2026-12-03, end-of-session commit on top of `31ad8a5`
 - Last sync — sdumont: never (not cloned)
 <!-- END STATUS -->

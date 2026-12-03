@@ -15,6 +15,39 @@ Title: `## YYYY-MM-DD — <machine> — <short title>`.
 
 <!-- NEW ENTRIES BELOW -->
 
+## 2026-12-03 — neumann — 333 K AIMD: NODE_FAIL of 4425-4427, resumed as 4532-4534
+- Goal: finish the last three 333 K runs (`runs/aimd-t333-v1`).
+- Done:
+  - 4425 r10_neut, 4426 r13_reag, 4427 r13_neut ended NODE_FAIL (2026-12-02 12:03:36,
+    n12). Last restart files: production steps 9000, 9000, 8450 (`.ener` reached 9012,
+    9027, 8489); trajectories intact (line counts multiple of N + 2), `.restart` files
+    complete. `r13_neut-RESTART.wfn` was 0 bytes (written at 11:57:14 as the node died;
+    the wfn has no backup copy); r10_neut and r13_reag wfn full size.
+  - Owner's ok: `r13_neut-RESTART.wfn` renamed to `r13_neut-RESTART.wfn.empty-20261202`
+    (nothing deleted); `sbatch submit.sh` in the three dirs, clean tree at `31ad8a5`
+    (inputs unchanged since `c379c52`): jobs 4532 r10_neut, 4533 r13_reag, 4534 r13_neut,
+    running on n12 at 06:02. The legacy script resumed production from the `.restart`
+    files and kept the previous trajectories as `.part` files.
+  - Ledger: `cost_ledger.py add`: 3 rows (4425 5120.2, 4426 4840.0, 4427 4558.1 core-h,
+    NODE_FAIL); 31 jobs outside the project skipped.
+- Results: r13_neut restart check: CP2K printed "does not exist ... continues using ATOMIC
+  GUESS"; step 8451 converged in 2 outer SCF iterations (56 steps, 139 s), step 8452 in 7
+  steps (12.9 s). The repeated steps match the pre-crash ones: step 8451 T 341.806612 ->
+  341.806727 K, E_pot -3163.518932395 -> -3163.518932566 Ha, conserved -3162.625573072 ->
+  -3162.625573027 Ha (differences at the EPS_SCF 1e-6 level).
+- Decisions (owner, 2026-12-03): resume the three runs from their restart files; atomic
+  guess for r13_neut instead of an old wavefunction.
+- Problems:
+  - Root cause of the NODE_FAIL: the headnode's previous boot ended abruptly at
+    2026-12-02 11:56:30 (journal ends in routine dhcpd lines, no shutdown sequence; last
+    clean shutdown 2026-07-13); n09 and n12 rebooted at 12:02, the netbooted nodes froze.
+    Same pattern on 2026-10-27. Power issue, owner's admin matter.
+  - `commit_at_start.txt` again `unknown` for 4532-4534 (known, Later task).
+  - Owner (as admin) reset n01, n02, n04-n06, n08, n10, n11 with xCAT `rpower` at 06:10;
+    all back in Slurm by 06:15. n03 (BMC timeout) and n07 (not in Slurm) untouched.
+- Next: when 4532-4534 end (estimate ~10-11:30 on 2026-12-03): join + QC, census and
+  ureas with 3 or 5 H on all seven runs; manifest, tarball + sha256, handoff note.
+
 ## 2026-12-02 — neumann — Progress check of 4425-4427
 - Goal: check the last three 333 K runs.
 - Done: read-only check at 07:25. No code change (HEAD `dd4d25a`).
